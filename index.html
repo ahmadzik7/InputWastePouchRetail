@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Input Waste Pouch Permesin - Mobile Optimized</title>
+  <style>
+    :root {
+      --primary: #2e7d32;
+      --light: #e8f5e9;
+      --dark: #1b5e20;
+      --info: #1976d2;
+      --fs-xs: clamp(0.6rem, 1.5vw, 0.65rem);
+      --fs-sm: clamp(0.65rem, 1.7vw, 0.75rem);
+      --fs-md: clamp(0.75rem, 2vw, 0.85rem);
+      --fs-lg: clamp(0.85rem, 2.5vw, 1rem);
+      --fs-xl: clamp(1rem, 3vw, 1.2rem);
+      --pad-xs: clamp(3px, 0.8vw, 5px);
+      --pad-sm: clamp(5px, 1vw, 8px);
+      --pad-md: clamp(8px, 1.4vw, 12px);
+      --pad-lg: clamp(10px, 1.8vw, 14px);
+      --btn-height: clamp(32px, 7vw, 42px);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f5f5;
+      padding: var(--pad-sm);
+      font-size: var(--fs-sm);
+      line-height: 1.4;
+    }
+    .container {
+      max-width: 100%;
+      margin: 0 auto;
+      background: white;
+      border-radius: clamp(6px, 1vw, 8px);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    header {
+      background: var(--primary);
+      color: white;
+      padding: var(--pad-md);
+      text-align: center;
+    }
+    header h1 {
+      font-size: var(--fs-xl);
+      margin: 0;
+      line-height: 1.3;
+    }
+    .form-section {
+      padding: var(--pad-md);
+    }
+    .form-group {
+      margin-bottom: var(--pad-lg);
+    }
+    label {
+      display: block;
+      margin-bottom: var(--pad-xs);
+      font-weight: 600;
+      color: #333;
+      font-size: var(--fs-md);
+    }
+    input, select, button {
+      width: 100%;
+      padding: var(--pad-sm);
+      border: 1px solid #ccc;
+      border-radius: clamp(4px, 0.8vw, 6px);
+      font-size: var(--fs-md);
+      min-height: var(--btn-height);
+    }
+    button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: var(--pad-sm);
+      min-height: var(--btn-height);
+    }
+    button:hover:not(:disabled) {
+      background: var(--dark);
+    }
+    button:disabled {
+      background: #9e9e9e;
+      cursor: not-allowed;
+    }
+    
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--pad-xs);
+      margin-bottom: var(--pad-lg);
+      padding: 0 var(--pad-sm);
+    }
+    .tab-btn {
+      padding: var(--pad-xs) clamp(8px, 1.5vw, 12px);
+      background: #e0e0e0;
+      border: none;
+      border-radius: clamp(4px, 0.8vw, 6px);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: var(--fs-sm);
+      flex: 1 1 40%;
+      min-width: 90px;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+    
+    .line-content {
+      display: none;
+    }
+    .line-content.active {
+      display: block;
+    }
+    
+    .mesin-section {
+      background: #fafafa;
+      padding: var(--pad-md);
+      margin: var(--pad-lg) 0;
+      border-radius: clamp(4px, 0.8vw, 6px);
+      border-left: 3px solid var(--primary);
+    }
+    .mesin-title {
+      font-weight: bold;
+      margin-bottom: var(--pad-sm);
+      color: var(--dark);
+      font-size: var(--fs-md);
+    }
+    
+    .waste-table-container {
+      overflow-x: auto;
+      width: 100%;
+      margin: var(--pad-sm) 0;
+      -webkit-overflow-scrolling: touch;
+    }
+    .waste-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--fs-xs);
+      min-width: 700px;
+    }
+    .waste-table th,
+    .waste-table td {
+      padding: var(--pad-xs);
+      text-align: center;
+      border: 1px solid #ddd;
+      white-space: normal;
+      word-break: break-word;
+    }
+    .waste-table th {
+      background: var(--light);
+      font-weight: bold;
+    }
+    /* ✅ FIX GAP KOSONG: Buat kolom Jenis Waste lebih ketat */
+    .waste-table .waste-name-col {
+      position: sticky;
+      left: 0;
+      background: #f1f1f1;
+      z-index: 2;
+      text-align: left;
+      min-width: max-content; /* ⬅️ Hanya sebesar teks terpanjang */
+      max-width: 220px;
+      font-size: var(--fs-xs);
+      padding: var(--pad-xs) 4px !important;
+      white-space: nowrap; /* ⬅️ Jangan wrap teks */
+    }
+    .waste-table th:first-child {
+      position: sticky;
+      left: 0;
+      background: var(--light);
+      z-index: 3;
+      min-width: max-content;
+      max-width: 220px;
+      font-size: var(--fs-xs);
+      padding: var(--pad-xs) 4px !important;
+      white-space: nowrap;
+    }
+    .interval-input {
+      width: clamp(34px, 8.5vw, 48px) !important;
+      padding: var(--pad-xs) !important;
+      text-align: center;
+      font-size: var(--fs-xs);
+      border: 1px solid #ccc;
+    }
+    
+    .varian-counter, .extra-inputs {
+      background: var(--light);
+      padding: var(--pad-md);
+      border-radius: clamp(4px, 0.8vw, 6px);
+      margin: var(--pad-sm) 0;
+    }
+    
+    #previewTable, #summarySection {
+      padding: var(--pad-md);
+      background: white;
+      margin: var(--pad-lg) 0;
+      border-radius: clamp(4px, 0.8vw, 6px);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    
+    #previewTable table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--fs-xs);
+    }
+    #previewTable th, #previewTable td {
+      padding: var(--pad-xs);
+      text-align: center;
+      border: 1px solid #ddd;
+    }
+    .sticky { position: sticky; left: 0; background: #f1f1f1; }
+    .total-col { background: #c8e6c9 !important; font-weight: bold; }
+    .total-row { background: #a5d6a7 !important; font-weight: bold; }
+    .grand-total { background: var(--primary) !important; color: white !important; }
+    .percentage { 
+      background: var(--info) !important; 
+      color: white !important; 
+      border-radius: 3px;
+      padding: 0 4px;
+      font-size: 0.9em;
+    }
+    
+    @media (max-width: 480px) {
+      .tab-btn { 
+        flex: 1 1 30%; 
+        min-width: 75px; 
+        font-size: 0.62rem; 
+        padding: 5px 4px; 
+      }
+      .interval-input { 
+        width: 30px !important; 
+        font-size: 0.55rem; 
+        padding: 1px 0 !important;
+        height: 24px;
+      }
+      .waste-name-col, .waste-table th:first-child {
+        min-width: max-content;
+        max-width: 180px;
+        font-size: 0.6rem;
+        padding: 2px 4px !important;
+        white-space: nowrap;
+      }
+      .mesin-title {
+        font-size: 0.85rem;
+      }
+    }
+    
+    #message {
+      padding: var(--pad-sm);
+      margin: var(--pad-lg) 0;
+      border-radius: clamp(4px, 0.8vw, 6px);
+      text-align: center;
+      font-weight: bold;
+      font-size: var(--fs-md);
+    }
+    .success { background: #d4edda; color: #155724; }
+    .error { background: #f8d7da; color: #721c24; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📋 Input Waste Pouch Permesin</h1>
+    </header>
+
+    <div class="form-section">
+      <div class="form-group">
+        <label for="namaGrup">Nama Grup:</label>
+        <select id="namaGrup" required>
+          <option value="">-- Pilih Grup --</option>
+          <option value="Grup A">Grup A</option>
+          <option value="Grup B">Grup B</option>
+          <option value="Grup C">Grup C</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="tanggal">Tanggal Produksi:</label>
+        <input type="date" id="tanggal" required />
+      </div>
+
+      <div class="form-group">
+        <label for="varianGlobal">Pilih Varian untuk Input Tambahan:</label>
+        <select id="varianGlobal">
+          <option value="">-- Pilih Varian --</option>
+          <option value="77YB">77YB</option>
+          <option value="77BB">77BB</option>
+          <option value="250gr">250gr</option>
+          <option value="270">270</option>
+          <option value="550">550</option>
+          <option value="700">700</option>
+          <option value="725BB">725BB</option>
+          <option value="1000">1000</option>
+        </select>
+      </div>
+
+      <div id="extraGlobalInputs" style="display:none;" class="extra-inputs"></div>
+
+      <div class="tabs" id="lineTabs"></div>
+      <div id="lineContents"></div>
+
+      <div style="display: flex; gap: var(--pad-xs); flex-wrap: wrap; margin-top: var(--pad-lg);">
+        <button type="button" id="previewBtn" style="flex:1; min-width: 90px;">🔍 Preview</button>
+        <button type="button" id="exportCsvBtn" style="flex:1; min-width: 90px; background:#1976d2;">📥 CSV</button>
+        <button type="button" id="exportExcelBtn" style="flex:1; min-width: 90px; background:#388e3c;">📊 Excel</button>
+        <button type="button" id="exportPdfBtn" style="flex:1; min-width: 90px;">📄 PDF</button>
+        <button type="submit" id="submitBtn" style="flex:1; min-width: 90px;">📤 Kirim</button>
+        <button type="button" id="clearBtn" style="flex:1; min-width: 90px; background: #d32f2f;">🗑️ Clear</button>
+      </div>
+
+      <div id="message"></div>
+    </div>
+
+    <div id="summarySection" style="display:none;"></div>
+    <div id="chartSections"></div>
+    
+    <div style="overflow-x: auto; margin: var(--pad-lg) 0; padding: 0 var(--pad-sm);">
+      <div id="previewTable"></div>
+    </div>
+  </div>
+
+  <!-- LIBRARY EKSTERNAL -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
+
+  <script>
+    const PRODUKSI_CONFIG = {
+      'C1': { varian: '77YB', mesin: ['F', 'G', 'H', 'I'] },
+      'C2': { varian: '77YB', mesin: ['D', 'E', 'J', 'K'] },
+      'C3': { varian: '77YB', mesin: ['C', 'L', 'AE', 'AG'] },
+      'C3 (BB)': { varian: '77BB', mesin: ['C', 'L', 'AE', 'AG'] },
+      'C5': { varian: '77BB', mesin: ['B', 'AF', 'AJ', 'AI'] },
+      'D2': { varian: ['250gr', '270'], mesin: ['AH'] },
+      'D3': { varian: ['550', '700', '725BB', '1000'], mesin: ['V'] },
+      'D4': { varian: ['550', '700', '725BB', '1000'], mesin: ['U', 'A'] }
+    };
+
+    const WASTE_CATEGORIES = [
+      "Gagal filling kotor dalem",
+      "Gagal filling sobek",
+      "Gagal filling Tersealing",
+      "Pouch Bocor",
+      "Pouch Kembung",
+      "Tidak ada cooling",
+      "Berat over / Under",
+      "Sealing NG",
+      "Seal Ngetrap",
+      "Bocor pouch sobek"
+    ];
+
+    const WASTE_INTERVALS = ['2jam', '4jam', '6jam', '8jam', 'total'];
+    const INTERVAL_LABELS = {
+      '2jam': '2 Jam',
+      '4jam': '4 Jam',
+      '6jam': '6 Jam',
+      '8jam': '8 Jam',
+      'total': 'Total'
+    };
+
+    const BOX_TO_PCS = {
+      '77YB': 48,
+      '77BB': 48,
+      '250gr': 24,
+      '270': 24,
+      '550': 12,
+      '700': 12,
+      '725BB': 12,
+      '1000': 12
+    };
+
+    const STORAGE_KEY = 'waste_form_data_mobile_v2';
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwH1VvaoFNRgiwK8h1kXYT8r8IB_UKZlD9YgMS-E5LJ7JEl6ghNTj10F2SV_BZv80ZoAQ/exec';
+
+    const manualOverride = new Set();
+
+    function boxToPcs(varian, box) {
+      const multiplier = BOX_TO_PCS[varian] || 1;
+      return Math.floor(box * multiplier);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initTabs();
+      setupGlobalVarianInput();
+    });
+
+    function setupGlobalVarianInput() {
+      const select = document.getElementById('varianGlobal');
+      const container = document.getElementById('extraGlobalInputs');
+      select.addEventListener('change', () => {
+        container.innerHTML = '';
+        if (!select.value) {
+          container.style.display = 'none';
+          return;
+        }
+        container.style.display = 'block';
+        container.innerHTML = `
+          <h4 style="font-size:var(--fs-md); margin:0 0 var(--pad-sm);">Input Tambahan untuk Varian: ${select.value}</h4>
+          <div class="form-group">
+            <label style="font-size:var(--fs-sm);">Sampel QC:</label>
+            <input type="number" id="global_Sampel_QC_${select.value}" min="0" placeholder="Jumlah" />
+          </div>
+          <div class="form-group">
+            <label style="font-size:var(--fs-sm);">SL QC:</label>
+            <input type="number" id="global_SL_QC_${select.value}" min="0" placeholder="Jumlah" />
+          </div>
+          <div class="form-group">
+            <label style="font-size:var(--fs-sm);">Hasil Heater:</label>
+            <input type="number" id="global_Hasil_Heater_${select.value}" min="0" placeholder="Jumlah" />
+          </div>
+          <div class="form-group">
+            <label style="font-size:var(--fs-sm);">Waste Gagal Filling Berjalan:</label>
+            <input type="number" id="global_Waste_Berjalan_${select.value}" min="0" placeholder="Jumlah" />
+          </div>
+        `;
+        ['Sampel_QC', 'SL_QC', 'Hasil_Heater', 'Waste_Berjalan'].forEach(type => {
+          const id = `global_${type}_${select.value}`;
+          const input = document.getElementById(id);
+          const saved = getSavedValue(id) || '';
+          input.value = saved;
+          input.addEventListener('input', () => saveValue(id, input.value));
+        });
+      });
+    }
+
+    function initTabs() {
+      const tabsContainer = document.getElementById('lineTabs');
+      const contentsContainer = document.getElementById('lineContents');
+      tabsContainer.innerHTML = '';
+      contentsContainer.innerHTML = '';
+
+      const lines = Object.keys(PRODUKSI_CONFIG);
+      lines.forEach(line => {
+        const tabBtn = document.createElement('button');
+        tabBtn.className = 'tab-btn';
+        tabBtn.textContent = `Line ${line}`;
+        tabBtn.onclick = () => switchTab(line);
+        tabsContainer.appendChild(tabBtn);
+
+        const contentDiv = document.createElement('div');
+        contentDiv.className = 'line-content';
+        contentDiv.id = `line-${line}`;
+        contentsContainer.appendChild(contentDiv);
+      });
+
+      if (lines.length > 0) {
+        document.querySelector('.tab-btn').classList.add('active');
+        document.getElementById(`line-${lines[0]}`).classList.add('active');
+        renderLineContent(lines[0]);
+      }
+    }
+
+    function switchTab(line) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      const index = Object.keys(PRODUKSI_CONFIG).indexOf(line);
+      document.querySelector(`.tab-btn:nth-child(${index + 1})`).classList.add('active');
+      document.querySelectorAll('.line-content').forEach(div => div.classList.remove('active'));
+      document.getElementById(`line-${line}`).classList.add('active');
+      if (!document.getElementById(`line-${line}`).hasChildNodes()) {
+        renderLineContent(line);
+      }
+    }
+
+    function cleanWasteName(name) {
+      return name
+        .replace(/ /g, '_')
+        .replace(/\//g, 'per')
+        .replace(/[^a-zA-Z0-9_]/g, '')
+        .toLowerCase();
+    }
+
+    function renderLineContent(line) {
+      const config = PRODUKSI_CONFIG[line];
+      const container = document.getElementById(`line-${line}`);
+      container.innerHTML = `<h3 style="font-size:var(--fs-lg);">Line ${line}</h3>`;
+
+      if (Array.isArray(config.varian)) {
+        const varianDiv = document.createElement('div');
+        varianDiv.className = 'form-group';
+        varianDiv.innerHTML = `
+          <label>Pilih Varian:</label>
+          <select class="varian-select" data-line="${line}">
+            <option value="">-- Pilih Varian --</option>
+            ${config.varian.map(v => `<option value="${v}">${v}</option>`).join('')}
+          </select>
+        `;
+        container.appendChild(varianDiv);
+
+        config.varian.forEach(varian => {
+          const contentDiv = document.createElement('div');
+          contentDiv.className = 'varian-content';
+          contentDiv.id = `varian-${line}-${varian}`;
+          contentDiv.style.display = 'none';
+
+          const counterDiv = document.createElement('div');
+          counterDiv.className = 'varian-counter';
+          counterDiv.innerHTML = `
+            <label>Jumlah Produksi (Output dalam box) untuk Varian ${varian}:</label>
+            <input type="number" min="0" placeholder="Contoh: 200" id="box_${line}_${varian}" />
+            <p style="margin-top: 6px; font-size: 0.85em; color: #555;">
+              Output (pcs): <strong id="output_${line}_${varian}">0</strong>
+            </p>
+          `;
+          contentDiv.appendChild(counterDiv);
+          renderMesinForVarian(contentDiv, line, varian, config.mesin);
+          container.appendChild(contentDiv);
+        });
+
+        const select = container.querySelector('.varian-select');
+        select.addEventListener('change', function() {
+          container.querySelectorAll('.varian-content').forEach(d => d.style.display = 'none');
+          if (this.value) {
+            const contentId = `varian-${line}-${this.value}`;
+            document.getElementById(contentId).style.display = 'block';
+            const boxInput = document.getElementById(`box_${line}_${this.value}`);
+            const saved = getSavedValue(`box_${line}_${this.value}`) || '';
+            boxInput.value = saved;
+            updateOutputDisplay(line, this.value, saved);
+            boxInput.addEventListener('input', (e) => {
+              const val = e.target.value;
+              saveValue(`box_${line}_${this.value}`, val);
+              updateOutputDisplay(line, this.value, val);
+            });
+          }
+        });
+      } else {
+        const varian = config.varian;
+        const counterDiv = document.createElement('div');
+        counterDiv.className = 'varian-counter';
+        counterDiv.innerHTML = `
+          <label>Jumlah Produksi (Output dalam box) untuk Varian ${varian}:</label>
+          <input type="number" min="0" placeholder="Contoh: 200" id="box_${line}_${varian}" />
+          <p style="margin-top: 6px; font-size: 0.85em; color: #555;">
+            Output (pcs): <strong id="output_${line}_${varian}">0</strong>
+          </p>
+        `;
+        container.appendChild(counterDiv);
+        const boxInput = document.getElementById(`box_${line}_${varian}`);
+        const saved = getSavedValue(`box_${line}_${varian}`) || '';
+        boxInput.value = saved;
+        updateOutputDisplay(line, varian, saved);
+        boxInput.addEventListener('input', (e) => {
+          const val = e.target.value;
+          saveValue(`box_${line}_${varian}`, val);
+          updateOutputDisplay(line, varian, val);
+        });
+        renderMesinForVarian(container, line, varian, config.mesin);
+      }
+    }
+
+    function updateOutputDisplay(line, varian, boxValue) {
+      const outputEl = document.getElementById(`output_${line}_${varian}`);
+      if (outputEl) {
+        const pcs = boxValue ? boxToPcs(varian, parseInt(boxValue) || 0) : 0;
+        outputEl.textContent = pcs.toLocaleString();
+        saveValue(`output_pcs_${line}_${varian}`, pcs);
+      }
+    }
+
+    function renderMesinForVarian(container, line, varian, mesinList) {
+      mesinList.forEach(mesin => {
+        const div = document.createElement('div');
+        div.className = 'mesin-section';
+        div.innerHTML = `<div class="mesin-title">Mesin ${mesin}</div>`;
+
+        let tableHTML = `<table class="waste-table"><thead><tr><th class="waste-name-col">Jenis Waste</th>`;
+        WASTE_INTERVALS.forEach(interval => {
+          tableHTML += `<th>${INTERVAL_LABELS[interval]}</th>`;
+        });
+        tableHTML += `</tr></thead><tbody>`;
+
+        WASTE_CATEGORIES.forEach(waste => {
+          const cleanWaste = cleanWasteName(waste);
+          tableHTML += `<tr><td class="waste-name-col">${waste}</td>`;
+          WASTE_INTERVALS.forEach(interval => {
+            const fieldName = `waste_${line}_${varian}_${mesin}_${cleanWaste}_${interval}`;
+            const savedValue = getSavedValue(fieldName) || '';
+            tableHTML += `<td><input type="number" name="${fieldName}" class="interval-input" min="0" placeholder="0" value="${savedValue}" /></td>`;
+          });
+          tableHTML += `</tr>`;
+        });
+
+        tableHTML += `</tbody></table>`;
+        div.innerHTML += `<div class="waste-table-container">${tableHTML}</div>`;
+        container.appendChild(div);
+      });
+
+      container.addEventListener('input', (e) => {
+        if (!e.target.name) return;
+        const name = e.target.name;
+        if (!name.startsWith('waste_')) return;
+
+        saveValue(name, e.target.value);
+
+        const parts = name.replace('waste_', '').split('_');
+        if (parts.length < 6) return;
+
+        const line = parts[0];
+        const varian = parts[1];
+        const mesin = parts[2];
+        const wasteClean = parts.slice(3, -1).join('_');
+        const interval = parts[parts.length - 1];
+        const totalKey = `waste_${line}_${varian}_${mesin}_${wasteClean}_total`;
+
+        if (interval === 'total') {
+          manualOverride.add(totalKey);
+        } else {
+          if (!manualOverride.has(totalKey)) {
+            calculateAutoTotal(line, varian, mesin, wasteClean);
+          }
+        }
+      });
+    }
+
+    function calculateAutoTotal(line, varian, mesin, wasteClean) {
+      const keyPrefix = `waste_${line}_${varian}_${mesin}_${wasteClean}_`;
+      const intervals = ['2jam', '4jam', '6jam', '8jam'];
+      let sum = 0;
+      let hasValue = false;
+
+      for (const intv of intervals) {
+        const val = parseInt(getSavedValue(keyPrefix + intv)) || 0;
+        if (val > 0) hasValue = true;
+        sum += val;
+      }
+
+      const totalKey = keyPrefix + 'total';
+      const totalInput = document.querySelector(`input[name="${totalKey}"]`);
+      if (!manualOverride.has(totalKey) && hasValue && totalInput) {
+        const totalStr = sum.toString();
+        totalInput.value = totalStr;
+        saveValue(totalKey, totalStr);
+      }
+    }
+
+    function saveValue(key, value) {
+      let data = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '{}');
+      data[key] = value;
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function getSavedValue(key) {
+      const data = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '{}');
+      return data[key];
+    }
+
+    // === EKSPOR KE PDF ===
+    async function exportPreviewToPdf() {
+      const summaryEl = document.getElementById('summarySection');
+      const tableEl = document.querySelector('#previewTable table');
+      if (!summaryEl || !tableEl || summaryEl.innerHTML.trim() === '' || tableEl.rows.length <= 1) {
+        alert('⚠️ Klik "Preview" dulu!');
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF('landscape', 'mm', 'a4');
+      const pageWidth = doc.internal.pageSize.width;
+      let y = 15;
+      const title = `Laporan Waste - ${document.getElementById('namaGrup').value || 'Grup'} - ${new Date().toISOString().slice(0,10)}`;
+      doc.setFontSize(16);
+      doc.text(title, pageWidth / 2, y, { align: 'center' });
+      y += 15;
+
+      const summaryDivs = summaryEl.querySelectorAll('div[style*="border-radius"]');
+      if (summaryDivs.length > 0) {
+        doc.setFontSize(14);
+        doc.text('📊 Summary per Varian', 20, y);
+        y += 10;
+        const summaryData = [];
+        summaryDivs.forEach(div => {
+          const lines = div.textContent.split('\n').map(s => s.trim()).filter(s => s);
+          if (lines.length >= 6) {
+            const varian = lines[0].replace('Varian ', '');
+            const totalWaste = lines[1].replace('Total Waste:', '').trim();
+            const sampelQc = lines[2].replace('Sampel QC:', '').trim();
+            const slQc = lines[3].replace('SL QC:', '').trim();
+            const hasilHeater = lines[4].replace('Hasil Heater:', '').trim();
+            const berjalan = lines[5]?.replace('Waste Gagal Filling Berjalan:', '').trim() || '0';
+            const produksi = lines[6]?.replace('Jumlah Produksi (pcs):', '').trim();
+            const persentase = lines[7]?.replace('Persentase Waste:', '').trim() || '';
+            summaryData.push([varian, totalWaste, sampelQc, slQc, hasilHeater, berjalan, produksi, persentase]);
+          }
+        });
+        if (summaryData.length > 0) {
+          doc.autoTable({
+            head: [['Varian', 'Total Waste', 'Sampel QC', 'SL QC', 'Hasil Heater', 'Waste Berjalan', 'Produksi (pcs)', 'Persentase']],
+            body: summaryData,
+            startY: y,
+            theme: 'grid',
+            headStyles: { fillColor: [46, 125, 50] },
+            styles: { fontSize: 9 }
+          });
+          y = doc.lastAutoTable.finalY + 15;
+        }
+      }
+
+      doc.setFontSize(14);
+      doc.text('📋 Detail Waste (Total Manual)', 20, y);
+      y += 10;
+      doc.autoTable({
+        html: '#previewTable table',
+        startY: y,
+        theme: 'grid',
+        headStyles: { fillColor: [46, 125, 50] },
+        styles: { fontSize: 8 },
+        columnStyles: { 0: { cellWidth: 25 }, 1: { cellWidth: 20 }, 2: { cellWidth: 20 } }
+      });
+
+      doc.save(`Laporan_Waste_${new Date().toISOString().slice(0,10)}.pdf`);
+    }
+
+    // === EKSPOR KE CSV ===
+    function exportToCSV() {
+      const allData = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '{}');
+      const grup = document.getElementById('namaGrup').value || 'Grup';
+
+      const varianSummary = {};
+      Object.keys(PRODUKSI_CONFIG).forEach(line => {
+        const config = PRODUKSI_CONFIG[line];
+        const varianList = Array.isArray(config.varian) ? config.varian : [config.varian];
+        varianList.forEach(varian => {
+          if (!varianSummary[varian]) varianSummary[varian] = { totalWaste: 0, totalProduksiPcs: 0, sampelQc: 0, slQc: 0, hasilHeater: 0, wasteBerjalan: 0 };
+          config.mesin.forEach(mesin => {
+            WASTE_CATEGORIES.forEach(waste => {
+              const clean = cleanWasteName(waste);
+              const key = `waste_${line}_${varian}_${mesin}_${clean}_total`;
+              varianSummary[varian].totalWaste += parseInt(allData[key]) || 0;
+            });
+          });
+          varianSummary[varian].totalProduksiPcs += parseInt(allData[`output_pcs_${line}_${varian}`]) || 0;
+        });
+      });
+      ['77YB','77BB','250gr','270','550','700','725BB','1000'].forEach(varian => {
+        if (!varianSummary[varian]) varianSummary[varian] = { totalWaste: 0, totalProduksiPcs: 0, sampelQc: 0, slQc: 0, hasilHeater: 0, wasteBerjalan: 0 };
+        varianSummary[varian].sampelQc += parseInt(allData[`global_Sampel_QC_${varian}`]) || 0;
+        varianSummary[varian].slQc += parseInt(allData[`global_SL_QC_${varian}`]) || 0;
+        varianSummary[varian].hasilHeater += parseInt(allData[`global_Hasil_Heater_${varian}`]) || 0;
+        varianSummary[varian].wasteBerjalan += parseInt(allData[`global_Waste_Berjalan_${varian}`]) || 0;
+      });
+
+      let csv = "SUMMARY\nVarian,Total Waste,Sampel QC,SL QC,Hasil Heater,Waste Berjalan,Produksi (pcs),Persentase\n";
+      Object.keys(varianSummary).sort().forEach(varian => {
+        const s = varianSummary[varian];
+        if (s.totalWaste === 0 && s.sampelQc === 0 && s.slQc === 0 && s.hasilHeater === 0 && s.wasteBerjalan === 0) return;
+        const p = s.totalProduksiPcs > 0 ? ((s.totalWaste / s.totalProduksiPcs) * 100).toFixed(2) : 0;
+        csv += `"${varian}",${s.totalWaste},${s.sampelQc},${s.slQc},${s.hasilHeater},${s.wasteBerjalan},"${s.totalProduksiPcs || '-'}",${p}%\n`;
+      });
+
+      csv += "\nDETAIL WASTE\nVarian,Line,Mesin," + WASTE_CATEGORIES.join(',') + ",Total\n";
+      const rows = [];
+      Object.keys(PRODUKSI_CONFIG).forEach(line => {
+        const config = PRODUKSI_CONFIG[line];
+        const vars = Array.isArray(config.varian) ? config.varian : [config.varian];
+        vars.forEach(v => {
+          config.mesin.forEach(m => {
+            let total = 0;
+            const vals = {};
+            WASTE_CATEGORIES.forEach(w => {
+              const clean = cleanWasteName(w);
+              const key = `waste_${line}_${v}_${m}_${clean}_total`;
+              const val = parseInt(allData[key]) || 0;
+              if (val > 0) { vals[w] = val; total += val; }
+            });
+            if (total > 0) rows.push({ varian: v, line, mesin: m, waste: vals, total });
+          });
+        });
+      });
+
+      rows.sort((a, b) => a.varian.localeCompare(b.varian) || a.line.localeCompare(b.line) || a.mesin.localeCompare(b.mesin));
+      rows.forEach(r => {
+        const wasteVals = WASTE_CATEGORIES.map(w => r.waste[w] || 0);
+        csv += `"${r.varian}",${r.line},${r.mesin},` + wasteVals.join(',') + `,${r.total}\n`;
+      });
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Waste_${grup}_${new Date().toISOString().slice(0,10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // === EKSPOR KE EXCEL ===
+    function exportToExcel() {
+      const allData = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '{}');
+      const grup = document.getElementById('namaGrup').value || 'Grup';
+
+      const summaryRows = [['Varian', 'Total Waste', 'Sampel QC', 'SL QC', 'Hasil Heater', 'Waste Berjalan', 'Produksi (pcs)', 'Persentase']];
+      const varianSummary = {};
+      Object.keys(PRODUKSI_CONFIG).forEach(line => {
+        const config = PRODUKSI_CONFIG[line];
+        const varianList = Array.isArray(config.varian) ? config.varian : [config.varian];
+        varianList.forEach(varian => {
+          if (!varianSummary[varian]) varianSummary[varian] = { totalWaste: 0, totalProduksiPcs: 0, sampelQc: 0, slQc: 0, hasilHeater: 0, wasteBerjalan: 0 };
+          config.mesin.forEach(mesin => {
+            WASTE_CATEGORIES.forEach(waste => {
+              const clean = cleanWasteName(waste);
+              const key = `waste_${line}_${varian}_${mesin}_${clean}_total`;
+              varianSummary[varian].totalWaste += parseInt(allData[key]) || 0;
+            });
+          });
+          varianSummary[varian].totalProduksiPcs += parseInt(allData[`output_pcs_${line}_${varian}`]) || 0;
+        });
+      });
+      ['77YB','77BB','250gr','270','550','700','725BB','1000'].forEach(varian => {
+        if (!varianSummary[varian]) varianSummary[varian] = { totalWaste: 0, totalProduksiPcs: 0, sampelQc: 0, slQc: 0, hasilHeater: 0, wasteBerjalan: 0 };
+        varianSummary[varian].sampelQc += parseInt(allData[`global_Sampel_QC_${varian}`]) || 0;
+        varianSummary[varian].slQc += parseInt(allData[`global_SL_QC_${varian}`]) || 0;
+        varianSummary[varian].hasilHeater += parseInt(allData[`global_Hasil_Heater_${varian}`]) || 0;
+        varianSummary[varian].wasteBerjalan += parseInt(allData[`global_Waste_Berjalan_${varian}`]) || 0;
+      });
+
+      Object.keys(varianSummary).sort().forEach(varian => {
+        const s = varianSummary[varian];
+        if (s.totalWaste === 0 && s.sampelQc === 0 && s.slQc === 0 && s.hasilHeater === 0 && s.wasteBerjalan === 0) return;
+        const p = s.totalProduksiPcs > 0 ? ((s.totalWaste / s.totalProduksiPcs) * 100).toFixed(2) : 0;
+        summaryRows.push([varian, s.totalWaste, s.sampelQc, s.slQc, s.hasilHeater, s.wasteBerjalan, s.totalProduksiPcs || '-', parseFloat(p)]);
+      });
+
+      const detailRows = [['Varian', 'Line', 'Mesin', ...WASTE_CATEGORIES, 'Total']];
+      const rows = [];
+      Object.keys(PRODUKSI_CONFIG).forEach(line => {
+        const config = PRODUKSI_CONFIG[line];
+        const vars = Array.isArray(config.varian) ? config.varian : [config.varian];
+        vars.forEach(v => {
+          config.mesin.forEach(m => {
+            let total = 0;
+            const vals = {};
+            WASTE_CATEGORIES.forEach(w => {
+              const clean = cleanWasteName(w);
+              const key = `waste_${line}_${v}_${m}_${clean}_total`;
+              const val = parseInt(allData[key]) || 0;
+              if (val > 0) { vals[w] = val; total += val; }
+            });
+            if (total > 0) rows.push({ varian: v, line, mesin: m, waste: vals, total });
+          });
+        });
+      });
+
+      rows.sort((a, b) => a.varian.localeCompare(b.varian) || a.line.localeCompare(b.line) || a.mesin.localeCompare(b.mesin));
+      rows.forEach(r => {
+        const wasteVals = WASTE_CATEGORIES.map(w => r.waste[w] || 0);
+        detailRows.push([r.varian, r.line, r.mesin, ...wasteVals, r.total]);
+      });
+
+      const wb = XLSX.utils.book_new();
+      const ws1 = XLSX.utils.aoa_to_sheet(summaryRows);
+      const ws2 = XLSX.utils.aoa_to_sheet(detailRows);
+      XLSX.utils.book_append_sheet(wb, ws1, "Summary");
+      XLSX.utils.book_append_sheet(wb, ws2, "Detail");
+      XLSX.writeFile(wb, `Waste_${grup}_${new Date().toISOString().slice(0,10)}.xlsx`);
+    }
+
+    // === EVENT HANDLERS ===
+    document.getElementById('previewBtn').addEventListener('click', generateAnalyticalPreview);
+    document.getElementById('exportPdfBtn').addEventListener('click', exportPreviewToPdf);
+    document.getElementById('exportCsvBtn').addEventListener('click', exportToCSV);
+    document.getElementById('exportExcelBtn').addEventListener('click', exportToExcel);
+    document.getElementById('submitBtn').addEventListener('click', submitFormData);
+    document.getElementById('clearBtn').addEventListener('click', clearAllData);
+
+    function submitFormData() {
+      const btn = document.getElementById('submitBtn');
+      const original = btn.textContent;
+      btn.textContent = '📤 Mengirim...';
+      btn.disabled = true;
+
+      const formData = new FormData();
+      const grup = document.getElementById('namaGrup').value || '';
+      const tanggal = document.getElementById('tanggal').value || '';
+
+      formData.append('namaGrup', grup);
+      formData.append('hariTanggal', tanggal);
+
+      const allData = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '{}');
+
+      Object.keys(allData).forEach(k => {
+        const val = allData[k];
+        if (val !== '' && !isNaN(Number(val))) {
+          if (k.startsWith('waste_')) {
+            if (k.endsWith('_total')) {
+              formData.append(k, val);
+            }
+          } else {
+            formData.append(k, val);
+          }
+        }
+      });
+
+      const counterProduksi = [];
+      Object.keys(PRODUKSI_CONFIG).forEach(line => {
+        const config = PRODUKSI_CONFIG[line];
+        const varianList = Array.isArray(config.varian) ? config.varian : [config.varian];
+        varianList.forEach(varian => {
+          const boxValue = parseFloat(allData[`box_${line}_${varian}`]) || 0;
+          if (boxValue > 0) {
+            const pcsValue = parseInt(allData[`output_pcs_${line}_${varian}`]) || boxToPcs(varian, boxValue);
+            counterProduksi.push({
+              line: line,
+              varian: varian,
+              box: boxValue,
+              pcs: pcsValue
+            });
+          }
+        });
+      });
+
+      if (counterProduksi.length > 0) {
+        formData.append('counterProduksiJson', JSON.stringify(counterProduksi));
+      }
+
+      fetch(SCRIPT_URL.trim(), { method: 'POST', body: formData })
+        .then(r => {
+          if (!r.ok) throw new Error('Gagal');
+          return r.json();
+        })
+        .then(() => {
+          document.getElementById('message').className = 'success';
+          document.getElementById('message').textContent = '✅ Data berhasil dikirim!';
+          sessionStorage.setItem('form_submitted_successfully', 'true');
+        })
+        .catch(e => {
+          console.error(e);
+          document.getElementById('message').className = 'error';
+          document.getElementById('message').textContent = '❌ Gagal kirim data.';
+        })
+        .finally(() => {
+          btn.textContent = original;
+          btn.disabled = false;
+        });
+    }
+
+    function clearAllData() {
+      if (confirm('⚠️ Hapus semua data? Tindakan tidak bisa dikembalikan.')) {
+        sessionStorage.removeItem(STORAGE_KEY);
+        sessionStorage.removeItem('form_submitted_successfully');
+        manualOverride.clear();
+        document.getElementById('namaGrup').value = '';
+        document.getElementById('tanggal').value = '';
+        document.getElementById('varianGlobal').value = '';
+        document.getElementById('extraGlobalInputs').innerHTML = '';
+        document.getElementById('extraGlobalInputs').style.display = 'none';
+        document.getElementById('previewTable').innerHTML = '';
+        document.getElementById('summarySection').innerHTML = '';
+        document.getElementById('summarySection').style.display = 'none';
+        document.getElementById('message').textContent = '';
+        const lines = Object.keys(PRODUKSI_CONFIG);
+        lines.forEach(line => {
+          const div = document.getElementById(`line-${line}`);
+          if (div) div.innerHTML = '';
+        });
+        if (lines.length > 0) renderLineContent(lines[0]);
+        alert('✅ Data dihapus.');
+      }
+    }
+
+    function generateAnalyticalPreview() {
+      const allData = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '{}');
+      const grup = document.getElementById('namaGrup').value || 'Grup';
+      const tanggal = document.getElementById('tanggal').value 
+        ? new Date(document.getElementById('tanggal').value).toLocaleDateString('id-ID', {
+            weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+          }).replace(/\b\w/g, l => l.toUpperCase())
+        : 'Tanggal Belum Dipilih';
+
+      const varianSummary = {};
+      Object.keys(PRODUKSI_CONFIG).forEach(line => {
+        const config = PRODUKSI_CONFIG[line];
+        const varianList = Array.isArray(config.varian) ? config.varian : [config.varian];
+        varianList.forEach(varian => {
+          if (!varianSummary[varian]) varianSummary[varian] = { totalWaste: 0, totalProduksiPcs: 0, sampelQc: 0, slQc: 0, hasilHeater: 0, wasteBerjalan: 0 };
+          config.mesin.forEach(mesin => {
+            WASTE_CATEGORIES.forEach(waste => {
+              const clean = cleanWasteName(waste);
+              const key = `waste_${line}_${varian}_${mesin}_${clean}_total`;
+              varianSummary[varian].totalWaste += parseInt(allData[key]) || 0;
+            });
+          });
+          varianSummary[varian].totalProduksiPcs += parseInt(allData[`output_pcs_${line}_${varian}`]) || 0;
+        });
+      });
+      ['77YB','77BB','250gr','270','550','700','725BB','1000'].forEach(varian => {
+        if (!varianSummary[varian]) varianSummary[varian] = { totalWaste: 0, totalProduksiPcs: 0, sampelQc: 0, slQc: 0, hasilHeater: 0, wasteBerjalan: 0 };
+        varianSummary[varian].sampelQc += parseInt(allData[`global_Sampel_QC_${varian}`]) || 0;
+        varianSummary[varian].slQc += parseInt(allData[`global_SL_QC_${varian}`]) || 0;
+        varianSummary[varian].hasilHeater += parseInt(allData[`global_Hasil_Heater_${varian}`]) || 0;
+        varianSummary[varian].wasteBerjalan += parseInt(allData[`global_Waste_Berjalan_${varian}`]) || 0;
+      });
+
+      let summaryHTML = `<h3 style="font-size:var(--fs-lg);">📊 Summary: ${grup} | ${tanggal}</h3>`;
+      Object.keys(varianSummary).sort().forEach(varian => {
+        const s = varianSummary[varian];
+        if (s.totalWaste === 0 && s.sampelQc === 0 && s.slQc === 0 && s.hasilHeater === 0 && s.wasteBerjalan === 0) return;
+        const p = s.totalProduksiPcs > 0 ? ((s.totalWaste / s.totalProduksiPcs) * 100).toFixed(2) : 0;
+        summaryHTML += `
+          <div style="margin:var(--pad-lg) 0;padding:var(--pad-md);background:#f8f9fa;border-radius:8px;">
+            <h4 style="font-size:var(--fs-md);margin:0 0 var(--pad-sm);">Varian ${varian}</h4>
+            <p><strong>Total Waste:</strong> ${s.totalWaste}</p>
+            <p><strong>Sampel QC:</strong> ${s.sampelQc}</p>
+            <p><strong>SL QC:</strong> ${s.slQc}</p>
+            <p><strong>Hasil Heater:</strong> ${s.hasilHeater}</p>
+            <p><strong>Waste Gagal Filling Berjalan:</strong> ${s.wasteBerjalan}</p>
+            <p><strong>Jumlah Produksi (pcs):</strong> ${s.totalProduksiPcs.toLocaleString() || '-'}</p>
+            <p><strong>Persentase:</strong> <span class="percentage">${p}%</span></p>
+          </div>
+        `;
+      });
+      document.getElementById('summarySection').innerHTML = summaryHTML;
+      document.getElementById('summarySection').style.display = 'block';
+
+      let detailHTML = `<h3 style="font-size:var(--fs-lg);">📋 Detail Waste (Total Manual)</h3><table><thead><tr>
+        <th class="sticky">Varian</th>
+        <th>Line</th>
+        <th>Mesin</th>`;
+      WASTE_CATEGORIES.forEach(w => detailHTML += `<th>${w}</th>`);
+      detailHTML += `<th class="total-col">Total</th></tr></thead><tbody>`;
+
+      const rows = [];
+      Object.keys(PRODUKSI_CONFIG).forEach(line => {
+        const config = PRODUKSI_CONFIG[line];
+        const vars = Array.isArray(config.varian) ? config.varian : [config.varian];
+        vars.forEach(v => {
+          config.mesin.forEach(m => {
+            let total = 0;
+            const vals = {};
+            WASTE_CATEGORIES.forEach(w => {
+              const clean = cleanWasteName(w);
+              const key = `waste_${line}_${v}_${m}_${clean}_total`;
+              const val = parseInt(allData[key]) || 0;
+              if (val > 0) { vals[w] = val; total += val; }
+            });
+            if (total > 0) rows.push({ varian: v, line, mesin: m, waste: vals, total });
+          });
+        });
+      });
+
+      rows.sort((a, b) => a.varian.localeCompare(b.varian) || a.line.localeCompare(b.line) || a.mesin.localeCompare(b.mesin));
+      rows.forEach(r => {
+        detailHTML += `<tr><td class="sticky">${r.varian}</td><td>${r.line}</td><td>${r.mesin}</td>`;
+        WASTE_CATEGORIES.forEach(w => {
+          const v = r.waste[w] || 0;
+          const bg = v > 0 ? '#e8f5e9' : 'white';
+          detailHTML += `<td style="background:${bg}">${v || ''}</td>`;
+        });
+        detailHTML += `<td class="total-row">${r.total}</td></tr>`;
+      });
+      detailHTML += `</tbody></table>`;
+      document.getElementById('previewTable').innerHTML = detailHTML;
+    }
+  </script>
+</body>
+</html>
